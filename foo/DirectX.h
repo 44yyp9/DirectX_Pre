@@ -48,6 +48,7 @@ public:
     HRESULT InitDevice();
     void Render();
 private:
+    DirectX::XMMATRIX CreateOrbitView(float angle, float radius, DirectX::FXMVECTOR target) const;
     //------------------------------------------------------------
     // DirectX11とDirect2D 1.1の初期化
     //------------------------------------------------------------
@@ -79,5 +80,5 @@ private:
     //------------------------------------------------------------
     // 立方体は面ごとに法線とUVが異なるため、頂点を共有しない。
     const int m_iVertexNum = 6 * 4;
-    const int m_iIndexNum = 6 * 2 * 3;
+    const int m_iIndexNum = 6;
 };

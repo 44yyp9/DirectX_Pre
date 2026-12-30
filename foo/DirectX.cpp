@@ -266,35 +266,10 @@ HRESULT DirectX11::InitDevice()
         return hr;
     std::vector<SimpleVertex> vertices =
     {
-        {{-1.0f,  1.0f, -1.0f}, { 0.0f,  0.0f, -1.0f}, {1.0f, 1.0f, 1.0f, 1.0f}, {0.0f, 0.0f}, { 1.0f,  0.0f,  0.0f}},
-        {{ 1.0f,  1.0f, -1.0f}, { 0.0f, 0.0f, -1.0f}, {1.0f, 1.0f, 1.0f, 1.0f}, {1.0f, 0.0f}, { 1.0f,  0.0f,  0.0f}},
-        {{ 1.0f, -1.0f, -1.0f}, { 0.0f, 0.0f, -1.0f}, {1.0f, 1.0f, 1.0f, 1.0f}, {1.0f, 1.0f}, { 1.0f,  0.0f,  0.0f}},
-        {{-1.0f, -1.0f, -1.0f}, { 0.0f, 0.0f, -1.0f}, {1.0f, 1.0f, 1.0f, 1.0f}, {0.0f, 1.0f}, { 1.0f,  0.0f,  0.0f}},
-
-        {{ 1.0f,  1.0f,  1.0f}, { 0.0f, 0.0f,  1.0f}, {1.0f, 1.0f, 1.0f, 1.0f}, {0.0f, 0.0f}, {-1.0f,  0.0f,  0.0f}},
-        {{-1.0f,  1.0f,  1.0f}, { 0.0f, 0.0f,  1.0f}, {1.0f, 1.0f, 1.0f, 1.0f}, {1.0f, 0.0f}, {-1.0f,  0.0f,  0.0f}},
-        {{-1.0f, -1.0f,  1.0f}, { 0.0f, 0.0f,  1.0f}, {1.0f, 1.0f, 1.0f, 1.0f}, {1.0f, 1.0f}, {-1.0f,  0.0f,  0.0f}},
-        {{ 1.0f, -1.0f,  1.0f}, { 0.0f, 0.0f,  1.0f}, {1.0f, 1.0f, 1.0f, 1.0f}, {0.0f, 1.0f}, {-1.0f,  0.0f,  0.0f}},
-
-        {{ 1.0f,  1.0f, -1.0f}, { 1.0f,  0.0f,  0.0f}, {1.0f, 1.0f, 1.0f, 1.0f}, {0.0f, 0.0f}, { 0.0f, 0.0f, 1.0f }},
-        {{ 1.0f,  1.0f,  1.0f}, { 1.0f, 0.0f,  0.0f}, {1.0f, 1.0f, 1.0f, 1.0f}, {1.0f, 0.0f}, { 0.0f, 0.0f, 1.0f }},
-        {{ 1.0f, -1.0f,  1.0f}, { 1.0f, 0.0f,  0.0f}, {1.0f, 1.0f, 1.0f, 1.0f}, {1.0f, 1.0f}, { 0.0f, 0.0f, 1.0f }},
-        {{ 1.0f, -1.0f, -1.0f}, { 1.0f, 0.0f, 0.0f}, {1.0f, 1.0f, 1.0f, 1.0f}, {0.0f, 1.0f}, { 0.0f, 0.0f, 1.0f }},
-
-        {{-1.0f,  1.0f,  1.0f}, {-1.0f,  0.0f, 0.0f}, {1.0f, 1.0f, 1.0f, 1.0f}, {0.0f, 0.0f}, { 0.0f, 0.0f, -1.0f }},
-        {{-1.0f,  1.0f, -1.0f}, {-1.0f,  0.0f, 0.0f}, {1.0f, 1.0f, 1.0f, 1.0f}, {1.0f, 0.0f}, { 0.0f, 0.0f, -1.0f }},
-        {{-1.0f, -1.0f, -1.0f}, {-1.0f,  0.0f, 0.0f}, {1.0f, 1.0f, 1.0f, 1.0f}, {1.0f, 1.0f}, { 0.0f, 0.0f, -1.0f }},
-        {{-1.0f, -1.0f,  1.0f}, {-1.0f,  0.0f, 0.0f}, {1.0f, 1.0f, 1.0f, 1.0f}, {0.0f, 1.0f}, { 0.0f, 0.0f, -1.0f }},
-
-        {{-1.0f,  1.0f,  1.0f}, { 0.0f, 1.0f, 0.0f}, {1.0f, 1.0f, 1.0f, 1.0f}, {0.0f, 0.0f}, { 1.0f, 0.0f, 0.0f }},
-        {{ 1.0f,  1.0f,  1.0f}, { 0.0f, 1.0f, 0.0f}, {1.0f, 1.0f, 1.0f, 1.0f}, {1.0f, 0.0f}, { 1.0f, 0.0f, 0.0f }},
-        {{ 1.0f,  1.0f, -1.0f}, { 0.0f, 1.0f, 0.0f}, {1.0f, 1.0f, 1.0f, 1.0f}, {1.0f, 1.0f}, { 1.0f, 0.0f, 0.0f }},
-        {{-1.0f,  1.0f, -1.0f}, { 0.0f, 1.0f, 0.0f}, {1.0f, 1.0f, 1.0f, 1.0f}, {0.0f, 1.0f}, { 1.0f, 0.0f, 0.0f }},
-
-        {{-1.0f, -1.0f, -1.0f}, { 0.0f, -1.0f, 0.0f}, {1.0f, 1.0f, 1.0f, 1.0f}, {0.0f, 0.0f}, { 1.0f, 0.0f, 0.0f }},
-        {{ 1.0f, -1.0f, -1.0f}, { 0.0f, -1.0f, 0.0f}, {1.0f, 1.0f, 1.0f, 1.0f}, {1.0f, 0.0f}, { 1.0f, 0.0f, 0.0f }},
-        {{ 1.0f, -1.0f,  1.0f}, { 0.0f, -1.0f, 0.0f}, {1.0f, 1.0f, 1.0f, 1.0f}, {1.0f, 1.0f}, { 1.0f, 0.0f, 0.0f }},
-        {{-1.0f, -1.0f,  1.0f}, { 0.0f, -1.0f, 0.0f}, {1.0f, 1.0f, 1.0f, 1.0f}, {0.0f, 1.0f}, { 1.0f, 0.0f, 0.0f }},
+        {{-1.0f,  1.0f, 0.0f}, {0.0f, 0.0f, -1.0f}, {1.0f, 1.0f, 1.0f, 1.0f}, {0.0f, 0.0f}, {1.0f, 0.0f, 0.0f}},
+        {{ 1.0f,  1.0f, 0.0f}, {0.0f, 0.0f, -1.0f}, {1.0f, 1.0f, 1.0f, 1.0f}, {1.0f, 0.0f}, {1.0f, 0.0f, 0.0f}},
+        {{ 1.0f, -1.0f, 0.0f}, {0.0f, 0.0f, -1.0f}, {1.0f, 1.0f, 1.0f, 1.0f}, {1.0f, 1.0f}, {1.0f, 0.0f, 0.0f}},
+        {{-1.0f, -1.0f, 0.0f}, {0.0f, 0.0f, -1.0f}, {1.0f, 1.0f, 1.0f, 1.0f}, {0.0f, 1.0f}, {1.0f, 0.0f, 0.0f}},
     };
 
     D3D11_BUFFER_DESC bd = {  };
@@ -315,12 +290,7 @@ HRESULT DirectX11::InitDevice()
 
     std::vector<WORD> indices =
     {
-         0,  1,  2,  0,  2,  3, // -Z
-         4,  5,  6,  4,  6,  7, // +Z
-         8,  9, 10,  8, 10, 11, // +X
-        12, 13, 14, 12, 14, 15, // -X
-        16, 17, 18, 16, 18, 19, // +Y
-        20, 21, 22, 20, 22, 23, // -Y
+        0, 1, 2, 0, 2, 3,
     };
 
     bd.Usage = D3D11_USAGE_DEFAULT;
@@ -358,7 +328,7 @@ HRESULT DirectX11::InitDevice()
     Microsoft::WRL::ComPtr<ID3D11RasterizerState> D3DRasterizerState;
     D3D11_RASTERIZER_DESC ras = {};
     ras.FillMode = D3D11_FILL_SOLID;
-    ras.CullMode = D3D11_CULL_BACK;
+    ras.CullMode = D3D11_CULL_NONE;
     hr = D3DDevice->CreateRasterizerState(&ras, &D3DRasterizerState);
     if (FAILED(hr))
         return hr;
@@ -433,7 +403,7 @@ void DirectX11::Render()
     m_matWorld = DirectX::XMMatrixIdentity();
     static FLOAT fangleX = 0;
     fangleX+= static_cast<FLOAT>(Window::GetFrameTime() / 1000.0);
-    m_matWorld = DirectX::XMMatrixRotationX(fangleX*0.1f);
+    m_matWorld = DirectX::XMMatrixRotationX(0);
 
     DirectX::XMVECTOR lightDir = DirectX::XMVector3Normalize(DirectX::XMVectorSet(0.0f, 0.5f, -1.0f, 0.0f));
 
@@ -463,6 +433,9 @@ void DirectX11::Render()
     DirectX::XMMATRIX matMove;
     matMove = DirectX::XMMatrixTranslation(fMoveX, 0, 0);//X方向移動
     //m_matWorld = m_matWorld * matMove;
+
+    DirectX::XMVECTOR target = DirectX::XMVectorSet(0.0f, 0.0f, 0.0f, 0.0f);
+    m_matView = CreateOrbitView(fangleX * 0.1f, 5.0f, target);
 
     DirectX::XMMATRIX matViewMove;
     matViewMove = DirectX::XMMatrixTranslation(0, 0, fViewMoveZ);
@@ -514,5 +487,15 @@ void DirectX11::Render()
     m_D3DDeviceContext->DrawIndexed(m_iIndexNum, 0, 0);
     
     m_DXGISwapChain1->Present(0, 0);
-    
+}
+
+//--------------------------------------------------------------------------------------
+// オービットカメラの実装(ここのメソッドから今後外したい)
+//--------------------------------------------------------------------------------------
+DirectX::XMMATRIX DirectX11::CreateOrbitView(float angle, float radius, DirectX::FXMVECTOR target) const
+{
+    DirectX::XMVECTOR eye = DirectX::XMVectorAdd(target, DirectX::XMVectorSet(
+        radius * sinf(angle), 0.0f, -radius * cosf(angle), 0.0f));
+    DirectX::XMVECTOR up = DirectX::XMVectorSet(0.0f, 1.0f, 0.0f, 0.0f);
+    return DirectX::XMMatrixLookAtLH(eye, target, up);
 }
