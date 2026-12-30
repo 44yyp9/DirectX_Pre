@@ -25,9 +25,11 @@ struct VS_OUTPUT
 
 float4 main(VS_OUTPUT input) : SV_TARGET
 {
+    float3 viewDirSurface = normalize(input.viewDirSurface);
+    
     float height = g_heightMap.Sample(g_sampler, input.uv).r;
-    float heightFactor = 0.3f;
-    float2 offsetUV = input.viewDirSurface.xy * (height * heightFactor);
+    float heightFactor = 0.1f;
+    float2 offsetUV = viewDirSurface.xy * (height * heightFactor);
     float2 sampledUV = input.uv + offsetUV;
     
     float3 normalTex = g_normalMap.Sample(g_sampler, sampledUV).rgb;

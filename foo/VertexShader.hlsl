@@ -24,7 +24,7 @@ VS_OUTPUT main(float4 pos : POSITION, float3 nor : NORMAL,float3 tangent : TANGE
     
     float3 N = normalize(mul(nor, (float3x3) world));
     float3 T = normalize(mul(tangent, (float3x3) world));
-    float3 B = cross(N, T);
+    float3 B = cross(T, N);
     
     float3x3 tbnMatrix = float3x3(T, B, N);
     //ãtçsóÒÇ…Ç∑ÇÈ
