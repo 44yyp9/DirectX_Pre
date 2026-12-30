@@ -4,12 +4,14 @@ cbuffer ConstantBuffer : register(b0)
     matrix view;
     matrix projection;
     float4 light;
+    float4 camera;
 };
 
 struct VS_OUTPUT
 {
     float4 pos : SV_POSITION;
-    float3 lightDirSurface : TESSFACTOR01;
+    float3 lightDirSurface : TEXCOORD1;
+    float3 viewDirSurface : TEXCOORD2;
     float2 uv : TEXCOORD;
 };
 
@@ -22,7 +24,7 @@ VS_OUTPUT main(float4 pos : POSITION, float3 nor : NORMAL,float3 tangent : TANGE
     
     float3 N = normalize(mul(nor, (float3x3) world));
     float3 T = normalize(mul(tangent, (float3x3) world));
-    float3 B = cross(N, T);
+    float3 B = cross(T, N);
     
     float3x3 tbnMatrix = float3x3(T, B, N);
     //ãtçsóÒÇ…Ç∑ÇÈ
@@ -30,6 +32,10 @@ VS_OUTPUT main(float4 pos : POSITION, float3 nor : NORMAL,float3 tangent : TANGE
     
     float3 lightDirWorld = normalize(light.xyz);
     output.lightDirSurface = mul(lightDirWorld, invTbnMatrix);
+    
+    float3 worldPos = mul(pos, world).xyz;
+    float3 viewDirWorld = normalize(camera.xyz - worldPos);
+    output.viewDirSurface = mul(viewDirWorld, invTbnMatrix);
     
     output.uv = uv;
     return output;

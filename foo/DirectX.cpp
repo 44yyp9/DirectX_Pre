@@ -365,7 +365,7 @@ HRESULT DirectX11::InitDevice()
     m_D3DDeviceContext->RSSetState(D3DRasterizerState.Get());
 
     m_matWorld = DirectX::XMMatrixIdentity();
-    DirectX::XMVECTOR vecEye = DirectX::XMVectorSet(-3.0f, -2.0f, -5.0f, 0.0f);
+    DirectX::XMVECTOR vecEye = DirectX::XMVectorSet(0.0f, 0.0f, -5.0f, 0.0f);
     DirectX::XMVECTOR vecFocus = DirectX::XMVectorSet(0.0f, 0.0f, 0.0f, 0.0f);
     DirectX::XMVECTOR vecUp = DirectX::XMVectorSet(0.0f, 1.0f, 0.0f, 0.0f);
     m_matView = DirectX::XMMatrixLookAtLH(vecEye, vecFocus, vecUp);
@@ -404,6 +404,7 @@ HRESULT DirectX11::InitDevice()
         return hr;
     m_D3DTextureResourceView = CreateTextureFromFile(L"..\\Assets\\Sprites\\Brick002.png", D3DDevice.Get());
     m_D3DNormalMapResourceView = CreateTextureFromFile(L"..\\Assets\\Sprites\\BrickNormalMap002.png", D3DDevice.Get());
+    m_D3DHeightMapResourceView=CreateTextureFromFile(L"..\\Assets\\Sprites\\BrickParallax002.png", D3DDevice.Get());
 
     return S_OK;
 }
@@ -432,7 +433,7 @@ void DirectX11::Render()
     m_matWorld = DirectX::XMMatrixIdentity();
     static FLOAT fangleX = 0;
     fangleX+= static_cast<FLOAT>(Window::GetFrameTime() / 1000.0);
-    m_matWorld = DirectX::XMMatrixRotationY(fangleX*0.5f);
+    m_matWorld = DirectX::XMMatrixRotationX(fangleX*0.1f);
 
     DirectX::XMVECTOR lightDir = DirectX::XMVector3Normalize(DirectX::XMVectorSet(0.0f, 0.5f, -1.0f, 0.0f));
 
@@ -465,6 +466,7 @@ void DirectX11::Render()
 
     DirectX::XMMATRIX matViewMove;
     matViewMove = DirectX::XMMatrixTranslation(0, 0, fViewMoveZ);
+    DirectX::XMMATRIX cameraPosition = DirectX::XMMatrixInverse(nullptr, m_matView);
     //m_matView = m_matView * matViewMove;
     //--------------------------š’Ç‰Áª--------------------------
 
@@ -498,6 +500,7 @@ void DirectX11::Render()
     cb.world = DirectX::XMMatrixTranspose(m_matWorld);
     cb.view = DirectX::XMMatrixTranspose(m_matView);
     DirectX::XMStoreFloat4(&cb.light, lightDir);
+    DirectX::XMStoreFloat4(&cb.camera, cameraPosition.r[3]);
     cb.projection = DirectX::XMMatrixTranspose(m_matProjection);
     m_D3DDeviceContext->Map(m_D3DConstantBuffer.Get(), 0, D3D11_MAP_WRITE_DISCARD, 0, &msr);
     memcpy(msr.pData, (void*)(&cb), sizeof(cb));
@@ -505,8 +508,9 @@ void DirectX11::Render()
     ID3D11ShaderResourceView* srvs[] = { 
         m_D3DTextureResourceView.Get(),
         m_D3DNormalMapResourceView.Get(),
+        m_D3DHeightMapResourceView.Get(),
     };
-    m_D3DDeviceContext->PSSetShaderResources(0, 2, srvs);
+    m_D3DDeviceContext->PSSetShaderResources(0, 3, srvs);
     m_D3DDeviceContext->DrawIndexed(m_iIndexNum, 0, 0);
     
     m_DXGISwapChain1->Present(0, 0);
