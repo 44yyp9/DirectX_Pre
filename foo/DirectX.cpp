@@ -251,11 +251,10 @@ HRESULT DirectX11::InitDevice()
 
     UINT uiElements = ARRAYSIZE(layout);
 
-    Microsoft::WRL::ComPtr<ID3D11InputLayout> D3DInputLayout;
-    hr = D3DDevice->CreateInputLayout(layout, uiElements, D3DBlobVS->GetBufferPointer(), D3DBlobVS->GetBufferSize(), &D3DInputLayout);
+    hr = D3DDevice->CreateInputLayout(layout, uiElements, D3DBlobVS->GetBufferPointer(), D3DBlobVS->GetBufferSize(), &m_D3DInputLayout);
     if (FAILED(hr))
         return hr;
-    m_D3DDeviceContext->IASetInputLayout(D3DInputLayout.Get());
+    m_D3DDeviceContext->IASetInputLayout(m_D3DInputLayout.Get());
 
     Microsoft::WRL::ComPtr<ID3DBlob> D3DBlobPS;
     hr = CompileShaderFromFile(L"BillboardPS.hlsl", "main", "ps_5_0", &D3DBlobPS);
@@ -264,6 +263,18 @@ HRESULT DirectX11::InitDevice()
     hr = D3DDevice->CreatePixelShader(D3DBlobPS->GetBufferPointer(), D3DBlobPS->GetBufferSize(), nullptr, &m_D3DPixelShader);
     if (FAILED(hr))
         return hr;
+    Microsoft::WRL::ComPtr<ID3DBlob> groundVS;
+    hr = CompileShaderFromFile(L"VertexShader.hlsl", "main", "vs_5_0", &groundVS);
+    if (FAILED(hr)) return hr;
+    hr = D3DDevice->CreateVertexShader(groundVS->GetBufferPointer(), groundVS->GetBufferSize(), nullptr, &m_D3DGroundVertexShader);
+    if (FAILED(hr)) return hr;
+
+    Microsoft::WRL::ComPtr<ID3DBlob> groundPS;
+    hr = CompileShaderFromFile(L"PixelShader.hlsl", "main", "ps_5_0", &groundPS);
+    if (FAILED(hr)) return hr;
+    hr = D3DDevice->CreatePixelShader(groundPS->GetBufferPointer(), groundPS->GetBufferSize(), nullptr, &m_D3DGroundPixelShader);
+    if (FAILED(hr)) return hr;
+
     std::vector<SimpleVertex> vertices =
     {
         {{-1.0f,  1.0f, 0.0f}, {0.0f, 0.0f, -1.0f}, {1.0f, 1.0f, 1.0f, 1.0f}, {0.0f, 0.0f}, {1.0f, 0.0f, 0.0f}},
@@ -283,10 +294,7 @@ HRESULT DirectX11::InitDevice()
     hr = D3DDevice->CreateBuffer(&bd, &sub, &m_D3DVertexBuffer);
     if (FAILED(hr))
         return hr;
-    UINT uiStride = sizeof(SimpleVertex);
-    UINT uiOffeset = 0;
-    m_D3DDeviceContext->IASetVertexBuffers(0, 1, m_D3DVertexBuffer.GetAddressOf(), &uiStride, &uiOffeset);
-    Microsoft::WRL::ComPtr<ID3D11Buffer> D3DIndexBuffer;
+
 
     std::vector<WORD> indices =
     {
@@ -299,10 +307,28 @@ HRESULT DirectX11::InitDevice()
     bd.CPUAccessFlags = 0;
     sub.pSysMem = indices.data();
 
-    hr = D3DDevice->CreateBuffer(&bd, &sub, &D3DIndexBuffer);
+    hr = D3DDevice->CreateBuffer(&bd, &sub, &m_D3DIndexBuffer);
     if (FAILED(hr))
         return hr;
-    m_D3DDeviceContext->IASetIndexBuffer(D3DIndexBuffer.Get(), DXGI_FORMAT_R16_UINT, 0);
+
+    // XZ ground plane. The normal and tangent match the normal-map basis in VertexShader.hlsl.
+    const SimpleVertex groundVertices[] = {
+        {{-4.0f, -1.5f, -4.0f}, {0, 1, 0}, {1, 1, 1, 1}, {0, 0}, {1, 0, 0}},
+        {{ 4.0f, -1.5f, -4.0f}, {0, 1, 0}, {1, 1, 1, 1}, {4, 0}, {1, 0, 0}},
+        {{ 4.0f, -1.5f,  4.0f}, {0, 1, 0}, {1, 1, 1, 1}, {4, 4}, {1, 0, 0}},
+        {{-4.0f, -1.5f,  4.0f}, {0, 1, 0}, {1, 1, 1, 1}, {0, 4}, {1, 0, 0}},
+    };
+    const WORD groundIndices[] = {0, 1, 2, 0, 2, 3};
+    bd.ByteWidth = sizeof(groundVertices);
+    bd.BindFlags = D3D11_BIND_VERTEX_BUFFER;
+    sub.pSysMem = groundVertices;
+    hr = D3DDevice->CreateBuffer(&bd, &sub, &m_D3DGroundVertexBuffer);
+    if (FAILED(hr)) return hr;
+    bd.ByteWidth = sizeof(groundIndices);
+    bd.BindFlags = D3D11_BIND_INDEX_BUFFER;
+    sub.pSysMem = groundIndices;
+    hr = D3DDevice->CreateBuffer(&bd, &sub, &m_D3DGroundIndexBuffer);
+    if (FAILED(hr)) return hr;
     m_D3DDeviceContext->IASetPrimitiveTopology(D3D11_PRIMITIVE_TOPOLOGY_TRIANGLELIST);
     bd.Usage = D3D11_USAGE_DYNAMIC;
     bd.ByteWidth = sizeof(ConstantBuffer);
@@ -335,7 +361,7 @@ HRESULT DirectX11::InitDevice()
     m_D3DDeviceContext->RSSetState(D3DRasterizerState.Get());
 
     m_matWorld = DirectX::XMMatrixIdentity();
-    DirectX::XMVECTOR vecEye = DirectX::XMVectorSet(0.0f, 0.0f, -5.0f, 0.0f);
+    DirectX::XMVECTOR vecEye = DirectX::XMVectorSet(0.0f, 0.0f, -1.0f, 0.0f);
     DirectX::XMVECTOR vecFocus = DirectX::XMVectorSet(0.0f, 0.0f, 0.0f, 0.0f);
     DirectX::XMVECTOR vecUp = DirectX::XMVectorSet(0.0f, 1.0f, 0.0f, 0.0f);
     m_matView = DirectX::XMMatrixLookAtLH(vecEye, vecFocus, vecUp);
@@ -344,9 +370,7 @@ HRESULT DirectX11::InitDevice()
         static_cast<FLOAT>(Window::GetClientWidth()) / static_cast<FLOAT>(Window::GetClientHeight()),
         0.001f, 100.0f);
 
-    m_D3DDeviceContext->VSSetShader(m_D3DVertexShader.Get(), nullptr, 0);
     m_D3DDeviceContext->VSSetConstantBuffers(0, 1, m_D3DConstantBuffer.GetAddressOf());
-    m_D3DDeviceContext->PSSetShader(m_D3DPixelShader.Get(), nullptr, 0);
     m_D3DDeviceContext->PSSetConstantBuffers(0, 1, m_D3DConstantBuffer.GetAddressOf());
 
 
@@ -484,7 +508,22 @@ void DirectX11::Render()
         m_D3DHeightMapResourceView.Get(),
     };
     m_D3DDeviceContext->PSSetShaderResources(0, 3, srvs);
+
+    //TODO : Šî”Õ‚ªGameobject’m‚Á‚Ä‚¢‚é‚Ì‚Å–¾‚ç‚©‚É‚¨‚©‚µ‚¢‚Ì‚Å‚±‚±‚Í—vC³(ƒQ[ƒ€ƒGƒ“ƒWƒ““I‚É‹zŽû‚³‚¹‚é•ûŒü«)
+    const UINT stride = sizeof(SimpleVertex);
+    const UINT offset = 0;
+    // Draw the billboard with its own geometry and shaders.
+    m_D3DDeviceContext->IASetVertexBuffers(0, 1, m_D3DVertexBuffer.GetAddressOf(), &stride, &offset);
+    m_D3DDeviceContext->IASetIndexBuffer(m_D3DIndexBuffer.Get(), DXGI_FORMAT_R16_UINT, 0);
+    m_D3DDeviceContext->VSSetShader(m_D3DVertexShader.Get(), nullptr, 0);
+    m_D3DDeviceContext->PSSetShader(m_D3DPixelShader.Get(), nullptr, 0);
     m_D3DDeviceContext->DrawIndexed(m_iIndexNum, 0, 0);
+
+    m_D3DDeviceContext->IASetVertexBuffers(0, 1, m_D3DGroundVertexBuffer.GetAddressOf(), &stride, &offset);
+    m_D3DDeviceContext->IASetIndexBuffer(m_D3DGroundIndexBuffer.Get(), DXGI_FORMAT_R16_UINT, 0);
+    m_D3DDeviceContext->VSSetShader(m_D3DGroundVertexShader.Get(), nullptr, 0);
+    m_D3DDeviceContext->PSSetShader(m_D3DGroundPixelShader.Get(), nullptr, 0);
+    m_D3DDeviceContext->DrawIndexed(6, 0, 0);
     
     m_DXGISwapChain1->Present(0, 0);
 }

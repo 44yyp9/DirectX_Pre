@@ -63,7 +63,13 @@ private:
     Microsoft::WRL::ComPtr<ID3D11ShaderResourceView> m_D3DHeightMapResourceView;
     Microsoft::WRL::ComPtr<ID3D11VertexShader> m_D3DVertexShader;
     Microsoft::WRL::ComPtr<ID3D11PixelShader> m_D3DPixelShader;
+    Microsoft::WRL::ComPtr<ID3D11VertexShader> m_D3DGroundVertexShader;
+    Microsoft::WRL::ComPtr<ID3D11PixelShader> m_D3DGroundPixelShader;
+    Microsoft::WRL::ComPtr<ID3D11InputLayout> m_D3DInputLayout;
     Microsoft::WRL::ComPtr<ID3D11Buffer> m_D3DVertexBuffer;
+    Microsoft::WRL::ComPtr<ID3D11Buffer> m_D3DIndexBuffer;
+    Microsoft::WRL::ComPtr<ID3D11Buffer> m_D3DGroundVertexBuffer;
+    Microsoft::WRL::ComPtr<ID3D11Buffer> m_D3DGroundIndexBuffer;
     Microsoft::WRL::ComPtr<ID3D11Buffer> m_D3DConstantBuffer;
     DirectX::XMMATRIX m_matWorld;
     DirectX::XMMATRIX m_matView;
