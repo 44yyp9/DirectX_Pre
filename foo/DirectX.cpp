@@ -435,7 +435,7 @@ void DirectX11::Render()
     //m_matWorld = m_matWorld * matMove;
 
     DirectX::XMVECTOR target = DirectX::XMVectorSet(0.0f, 0.0f, 0.0f, 0.0f);
-    m_matView = CreateOrbitView(fangleX * 0.1f, 5.0f, target);
+    m_matView = CreateOrbitView(fangleX * 0.3f, 5.0f, target);
 
     DirectX::XMMATRIX matViewMove;
     matViewMove = DirectX::XMMatrixTranslation(0, 0, fViewMoveZ);
