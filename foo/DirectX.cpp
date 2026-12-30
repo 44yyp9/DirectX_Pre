@@ -232,7 +232,7 @@ HRESULT DirectX11::InitDevice()
 
     //バーテックスシェーダのコンパイル
     Microsoft::WRL::ComPtr<ID3DBlob> D3DBlobVS;
-    hr = CompileShaderFromFile(L"VertexShader.hlsl", "main", "vs_5_0", &D3DBlobVS);
+    hr = CompileShaderFromFile(L"BillboardVS.hlsl", "main", "vs_5_0", &D3DBlobVS);
     if (FAILED(hr))
         return hr;
 
@@ -258,7 +258,7 @@ HRESULT DirectX11::InitDevice()
     m_D3DDeviceContext->IASetInputLayout(D3DInputLayout.Get());
 
     Microsoft::WRL::ComPtr<ID3DBlob> D3DBlobPS;
-    hr = CompileShaderFromFile(L"PixelShader.hlsl", "main", "ps_5_0", &D3DBlobPS);
+    hr = CompileShaderFromFile(L"BillboardPS.hlsl", "main", "ps_5_0", &D3DBlobPS);
     if (FAILED(hr))
         return hr;
     hr = D3DDevice->CreatePixelShader(D3DBlobPS->GetBufferPointer(), D3DBlobPS->GetBufferSize(), nullptr, &m_D3DPixelShader);
