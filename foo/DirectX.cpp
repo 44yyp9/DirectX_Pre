@@ -277,10 +277,10 @@ HRESULT DirectX11::InitDevice()
 
     std::vector<SimpleVertex> vertices =
     {
-        {{-1.0f,  1.0f, 0.0f}, {0.0f, 0.0f, -1.0f}, {1.0f, 1.0f, 1.0f, 1.0f}, {0.0f, 0.0f}, {1.0f, 0.0f, 0.0f}},
-        {{ 1.0f,  1.0f, 0.0f}, {0.0f, 0.0f, -1.0f}, {1.0f, 1.0f, 1.0f, 1.0f}, {1.0f, 0.0f}, {1.0f, 0.0f, 0.0f}},
-        {{ 1.0f, -1.0f, 0.0f}, {0.0f, 0.0f, -1.0f}, {1.0f, 1.0f, 1.0f, 1.0f}, {1.0f, 1.0f}, {1.0f, 0.0f, 0.0f}},
-        {{-1.0f, -1.0f, 0.0f}, {0.0f, 0.0f, -1.0f}, {1.0f, 1.0f, 1.0f, 1.0f}, {0.0f, 1.0f}, {1.0f, 0.0f, 0.0f}},
+        {{-1.0f,  0.5f, 0.0f}, {0.0f, 0.0f, -1.0f}, {1.0f, 1.0f, 1.0f, 1.0f}, {0.0f, 0.0f}, {1.0f, 0.0f, 0.0f}},
+        {{ 1.0f,  0.5f, 0.0f}, {0.0f, 0.0f, -1.0f}, {1.0f, 1.0f, 1.0f, 1.0f}, {1.0f, 0.0f}, {1.0f, 0.0f, 0.0f}},
+        {{ 1.0f, -1.5f, 0.0f}, {0.0f, 0.0f, -1.0f}, {1.0f, 1.0f, 1.0f, 1.0f}, {1.0f, 1.0f}, {1.0f, 0.0f, 0.0f}},
+        {{-1.0f, -1.5f, 0.0f}, {0.0f, 0.0f, -1.0f}, {1.0f, 1.0f, 1.0f, 1.0f}, {0.0f, 1.0f}, {1.0f, 0.0f, 0.0f}},
     };
 
     D3D11_BUFFER_DESC bd = {  };
@@ -361,7 +361,7 @@ HRESULT DirectX11::InitDevice()
     m_D3DDeviceContext->RSSetState(D3DRasterizerState.Get());
 
     m_matWorld = DirectX::XMMatrixIdentity();
-    DirectX::XMVECTOR vecEye = DirectX::XMVectorSet(0.0f, 0.0f, -1.0f, 0.0f);
+    DirectX::XMVECTOR vecEye = DirectX::XMVectorSet(0.0f, 0.0f, -5.0f, 0.0f);
     DirectX::XMVECTOR vecFocus = DirectX::XMVectorSet(0.0f, 0.0f, 0.0f, 0.0f);
     DirectX::XMVECTOR vecUp = DirectX::XMVectorSet(0.0f, 1.0f, 0.0f, 0.0f);
     m_matView = DirectX::XMMatrixLookAtLH(vecEye, vecFocus, vecUp);
@@ -396,7 +396,8 @@ HRESULT DirectX11::InitDevice()
 
     if (FAILED(hr))
         return hr;
-    m_D3DTextureResourceView = CreateTextureFromFile(L"..\\Assets\\Sprites\\Brick002.png", D3DDevice.Get());
+    m_D3DTextureResourceView = CreateTextureFromFile(L"..\\Assets\\Sprites\\Grass001.png", D3DDevice.Get());
+    m_D3DGroundTextureResourceView = CreateTextureFromFile(L"..\\Assets\\Sprites\\Brick002.png", D3DDevice.Get());
     m_D3DNormalMapResourceView = CreateTextureFromFile(L"..\\Assets\\Sprites\\BrickNormalMap002.png", D3DDevice.Get());
     m_D3DHeightMapResourceView=CreateTextureFromFile(L"..\\Assets\\Sprites\\BrickParallax002.png", D3DDevice.Get());
 
@@ -459,7 +460,7 @@ void DirectX11::Render()
     //m_matWorld = m_matWorld * matMove;
 
     DirectX::XMVECTOR target = DirectX::XMVectorSet(0.0f, 0.0f, 0.0f, 0.0f);
-    m_matView = CreateOrbitView(fangleX * 0.3f, 5.0f, target);
+    m_matView = CreateOrbitView(fangleX * 0.3f, 6.0f, target);
 
     DirectX::XMMATRIX matViewMove;
     matViewMove = DirectX::XMMatrixTranslation(0, 0, fViewMoveZ);
@@ -523,6 +524,8 @@ void DirectX11::Render()
     m_D3DDeviceContext->IASetIndexBuffer(m_D3DGroundIndexBuffer.Get(), DXGI_FORMAT_R16_UINT, 0);
     m_D3DDeviceContext->VSSetShader(m_D3DGroundVertexShader.Get(), nullptr, 0);
     m_D3DDeviceContext->PSSetShader(m_D3DGroundPixelShader.Get(), nullptr, 0);
+    ID3D11ShaderResourceView* groundTexture = m_D3DGroundTextureResourceView.Get();
+    m_D3DDeviceContext->PSSetShaderResources(0, 1, &groundTexture);
     m_D3DDeviceContext->DrawIndexed(6, 0, 0);
     
     m_DXGISwapChain1->Present(0, 0);
@@ -534,7 +537,7 @@ void DirectX11::Render()
 DirectX::XMMATRIX DirectX11::CreateOrbitView(float angle, float radius, DirectX::FXMVECTOR target) const
 {
     DirectX::XMVECTOR eye = DirectX::XMVectorAdd(target, DirectX::XMVectorSet(
-        radius * sinf(angle), 0.0f, -radius * cosf(angle), 0.0f));
+        0.0f, radius * sinf(angle), -radius * cosf(angle), 0.0f));
     DirectX::XMVECTOR up = DirectX::XMVectorSet(0.0f, 1.0f, 0.0f, 0.0f);
     return DirectX::XMMatrixLookAtLH(eye, target, up);
 }
