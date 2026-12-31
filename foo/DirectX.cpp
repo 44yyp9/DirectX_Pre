@@ -537,7 +537,7 @@ void DirectX11::Render()
 DirectX::XMMATRIX DirectX11::CreateOrbitView(float angle, float radius, DirectX::FXMVECTOR target) const
 {
     DirectX::XMVECTOR eye = DirectX::XMVectorAdd(target, DirectX::XMVectorSet(
-        0.0f, radius * sinf(angle), -radius * cosf(angle), 0.0f));
+        radius * sinf(angle), 0.0f, -radius * cosf(angle), 0.0f));
     DirectX::XMVECTOR up = DirectX::XMVectorSet(0.0f, 1.0f, 0.0f, 0.0f);
     return DirectX::XMMatrixLookAtLH(eye, target, up);
 }
