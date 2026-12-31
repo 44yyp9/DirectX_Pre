@@ -277,8 +277,8 @@ HRESULT DirectX11::InitDevice()
 
     std::vector<SimpleVertex> vertices =
     {
-        {{-1.0f,  0.5f, 0.0f}, {0.0f, 0.0f, -1.0f}, {1.0f, 1.0f, 1.0f, 1.0f}, {0.0f, 0.0f}, {1.0f, 0.0f, 0.0f}},
-        {{ 1.0f,  0.5f, 0.0f}, {0.0f, 0.0f, -1.0f}, {1.0f, 1.0f, 1.0f, 1.0f}, {1.0f, 0.0f}, {1.0f, 0.0f, 0.0f}},
+        {{-1.0f,  1.0f, 0.0f}, {0.0f, 0.0f, -1.0f}, {1.0f, 1.0f, 1.0f, 1.0f}, {0.0f, 0.0f}, {1.0f, 0.0f, 0.0f}},
+        {{ 1.0f,  1.0f, 0.0f}, {0.0f, 0.0f, -1.0f}, {1.0f, 1.0f, 1.0f, 1.0f}, {1.0f, 0.0f}, {1.0f, 0.0f, 0.0f}},
         {{ 1.0f, -1.5f, 0.0f}, {0.0f, 0.0f, -1.0f}, {1.0f, 1.0f, 1.0f, 1.0f}, {1.0f, 1.0f}, {1.0f, 0.0f, 0.0f}},
         {{-1.0f, -1.5f, 0.0f}, {0.0f, 0.0f, -1.0f}, {1.0f, 1.0f, 1.0f, 1.0f}, {0.0f, 1.0f}, {1.0f, 0.0f, 0.0f}},
     };
@@ -396,7 +396,7 @@ HRESULT DirectX11::InitDevice()
 
     if (FAILED(hr))
         return hr;
-    m_D3DTextureResourceView = CreateTextureFromFile(L"..\\Assets\\Sprites\\Grass001.png", D3DDevice.Get());
+    m_D3DTextureResourceView = CreateTextureFromFile(L"..\\Assets\\Sprites\\scout_normal001.png", D3DDevice.Get());
     m_D3DGroundTextureResourceView = CreateTextureFromFile(L"..\\Assets\\Sprites\\Brick002.png", D3DDevice.Get());
     m_D3DNormalMapResourceView = CreateTextureFromFile(L"..\\Assets\\Sprites\\BrickNormalMap002.png", D3DDevice.Get());
     m_D3DHeightMapResourceView=CreateTextureFromFile(L"..\\Assets\\Sprites\\BrickParallax002.png", D3DDevice.Get());
