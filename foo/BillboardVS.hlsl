@@ -23,7 +23,6 @@ VS_OUTPUT main(float4 pos : POSITION, float3 nor : NORMAL, float3 tangent : TANG
     float3 right = normalize(cross(up, forward));
     float3 worldPos = worldCenter + right * pos.x + up * pos.y;
     float4 viewPos = mul(float4(worldPos,1.0f), view);
-    viewPos.xy += pos.xy;
     output.pos = mul(viewPos, projection);    
     output.uv = uv;
     return output;
