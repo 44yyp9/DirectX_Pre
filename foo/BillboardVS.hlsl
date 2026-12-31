@@ -17,7 +17,7 @@ VS_OUTPUT main(float4 pos : POSITION, float3 nor : NORMAL, float3 tangent : TANG
 {
     VS_OUTPUT output = (VS_OUTPUT) 0;
     float3 worldCenter = mul(float4(0.0f, 0.0f, 0.0f, 1.0f), world);
-    float toCam = camera.xyz - worldCenter;
+    float3 toCam = camera.xyz - worldCenter;
     float3 forward = normalize(toCam);
     float3 up = float3(0.0f, 1.0f, 0.0f);
     float3 right = normalize(cross(up, forward));
